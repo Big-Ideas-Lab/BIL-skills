@@ -1,0 +1,15 @@
+{
+  "name": "research-notebook",
+  "version": "1.0.0",
+  "purpose": "Render a portable, domain-neutral research notebook from structured local input.",
+  "inputs": ["structured JSON", "project title", "tabs", "section bookmarks", "statuses", "as-of date", "provenance"],
+  "outputs": ["self-contained offline HTML research notebook"],
+  "boundaries": [
+    "does not retrieve literature or make inclusion decisions",
+    "does not embed participant-level data",
+    "does not load third-party live resources"
+  ],
+  "references": ["references/notebook-contract.md"],
+  "templates": ["templates/notebook.example.json", "templates/style.css"],
+  "scripts": ["scripts/build_notebook.py", "scripts/validate.py"]
+}

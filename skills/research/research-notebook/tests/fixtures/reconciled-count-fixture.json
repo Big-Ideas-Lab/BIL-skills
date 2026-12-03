@@ -1,0 +1,15 @@
+{
+  "type": "prisma_flow",
+  "title": "Fictional aggregate count fixture — test only, not a project run",
+  "counts": {
+    "identification": {"total": 120, "dedup": 110, "duplicates": 10},
+    "screened": {"total": 110, "promoted": 80, "uncertain": 5, "excluded": 25},
+    "sought": {"total": 80, "assessed": 75, "awaiting": 5},
+    "assessed": {"total": 75, "included": 40, "excluded": 35}
+  },
+  "run_provenance": {
+    "source_ledger": "Fictional aggregate ledger — test fixture only; not a real source claim",
+    "run_id": "test-fixture-fictional-001",
+    "reconciled_at": "2026-10-29"
+  }
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Research notebook"
+  short_description: "Render a reusable offline research notebook from structured project records"
+policy:
+  allow_implicit_invocation: true

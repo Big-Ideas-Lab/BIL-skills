@@ -2,13 +2,14 @@
 
 BIG IDEAs Lab–internal scientific-process skills: turn a question into verified evidence, turn hypotheses into a risk–impact comparison, and assemble a neutral portfolio report for group discussion.
 
-The three skills compose. `research-topic-report` orchestrates the other two and adds an internal independent skeptic pass; it does not reimplement their work.
+The three decision-workflow skills compose. `research-topic-report` orchestrates the other two and adds an internal independent skeptic pass; it does not reimplement their work. `research-notebook` is a separate rendering utility for durable, inspectable project records; it does not make literature or scientific decisions.
 
 | Skill | Use for | Primary outputs |
 |---|---|---|
 | **[literature-evidence-synthesis](./literature-evidence-synthesis/SKILL.md)** | evidence briefs, novelty checks, decision-relevant literature claims | evidence brief, evidence table, claim-to-source map |
 | **[hypothesis-assessment](./hypothesis-assessment/SKILL.md)** | generating or evaluating hypotheses before committing effort | hypothesis register, risk–impact matrix |
 | **[research-topic-report](./research-topic-report/SKILL.md)** | a defined research topic that needs a discussion-ready portfolio | neutral hypothesis portfolio as a self-contained HTML report |
+| **[research-notebook](./research-notebook/SKILL.md)** | a long-lived project record with custom tabs and bookmarks | reusable self-contained HTML research notebook |
 
 ## Conventions these skills share
 
@@ -27,4 +28,4 @@ These skills are privately hosted and maintained for authorized BIL lab use rath
 npx skills@latest add Big-Ideas-Lab/BIL-skills
 ```
 
-Install all three so the composite's skill dependencies resolve. `research-topic-report` also needs a configured Consensus MCP server and Python 3.9+ for its dependency-free report builder.
+Install the three composing skills so the composite's dependencies resolve. `research-topic-report` also needs a configured Consensus MCP server and Python 3.9+ for its dependency-free report builder. `research-notebook` is standalone and needs only Python 3.9+; it renders recorded states and does not retrieve or screen literature.

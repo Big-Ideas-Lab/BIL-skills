@@ -26,6 +26,7 @@ That is a static review copy of `design-system/` plus `slide-templates/`, and th
 - [`literature-evidence-synthesis`](./skills/research/literature-evidence-synthesis/SKILL.md): find, verify, and synthesize scientific evidence into an evidence brief, evidence table, and claim-to-source map. Consensus MCP discovery is required in both lanes.
 - [`hypothesis-assessment`](./skills/research/hypothesis-assessment/SKILL.md): generate and/or assess hypotheses on scientific risk, execution risk, time to evidence, and potential impact, with no composite score.
 - [`research-topic-report`](./skills/research/research-topic-report/SKILL.md): orchestrate the two skills above into a neutral hypothesis-portfolio report as one self-contained HTML file.
+- [`research-notebook`](./skills/research/research-notebook/SKILL.md): render a domain-neutral, self-contained research notebook from structured local project records; it does not retrieve or screen literature.
 
 ## Repository layout
 
@@ -48,6 +49,7 @@ skills/
     literature-evidence-synthesis/
     hypothesis-assessment/
     research-topic-report/
+    research-notebook/
 ```
 
 Each skill is self-contained. Read its `SKILL.md` first, then use its supporting files and scripts.

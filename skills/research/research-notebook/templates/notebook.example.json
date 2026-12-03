@@ -1,0 +1,35 @@
+{
+  "title": "Materials Observation Notebook — fictional test fixture",
+  "as_of": "2026-10-29",
+  "provenance": [
+    {"label": "Record basis", "value": "Local protocol register, revision 2"},
+    {"label": "Snapshot owner", "value": "Research team"}
+  ],
+  "tabs": [
+    {
+      "id": "overview", "label": "Overview", "data_status": "current", "source_status": "pending",
+      "sections": [
+        {"id": "scope", "bookmark": "Scope", "blocks": [
+          {"type": "paragraph", "text": "Fictional test fixture for a reusable materials-observation workflow; no real study data."}
+        ]},
+        {"id": "records", "bookmark": "Record summary", "blocks": [
+          {"type": "table", "caption": "Aggregate observation records", "columns": ["Record", "State", "Next checkpoint"], "rows": [["Bench test protocol", "approved", "Collect aggregate observations"], ["Material comparison", "proposed", "Define measurement window"]]}
+        ]}
+      ]
+    },
+    {
+      "id": "literature", "label": "Literature", "data_status": "pending", "source_status": "unapproved",
+      "sections": [
+        {"id": "search-strategy", "bookmark": "Search strategy", "blocks": [
+          {"type": "search_strategy", "sources": ["Local bibliography export", "Approved database access route"], "queries": ["aggregate durability observation protocol", "repeatable material weathering measurement"], "screening_instruction": "Screen each retrieved abstract for a repeatable aggregate durability observation method.\nTitle/abstract gates:\nG1_NOT_METHOD — Explicitly no repeatable observation method.\nG2_WRONG_DOMAIN — Explicitly not a material observation.\nFull-text gate:\nG3_INSUFFICIENT_DETAIL — No reproducible method after reviewing available full text.\nReturn promote_full_text, exclude_title_abstract, or uncertain_retrieve. An exclusion must name its stage-allowed gate and quote verbatim supporting evidence. Missing or ambiguous details require uncertain_retrieve, not exclusion. This is a fictional test-only example; no agent was run."}
+        ]},
+        {"id": "screening-audit", "bookmark": "Screening audit", "blocks": [
+          {"type": "screening_audit", "sample_definition": "Fictional test fixture: a simulated blinded 20-record sample from a simulated ledger.", "sample_result": "Fictional test fixture: 2 of 20 records disagreed in a simulated audit.", "checkpoint": "The fictional audit is illustrative and is not evidence of a real screening run."}
+        ]},
+        {"id": "results", "bookmark": "Results", "blocks": [
+          {"type": "table", "caption": "Fictional evidence record state — test fixture only", "columns": ["Record group", "State", "Provenance"], "rows": [["Candidate methods", "simulated", "Fictional sample"]]}
+        ]}
+      ]
+    }
+  ]
+}
