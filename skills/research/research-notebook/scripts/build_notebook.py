@@ -278,12 +278,12 @@ def render_tab(tab: dict, index: int) -> tuple[str, str]:
         f'aria-selected="{str(index == 0).lower()}" tabindex="{0 if index == 0 else -1}">{esc(label)}</button>'
     )
     bookmarks, rendered_sections = [], []
-    for section_index, section in enumerate(sections, start=1):
+    for section in sections:
         section_id = slug(section.get("id"), f"tab {tab_id} section")
         bookmark = required(section, "bookmark", str, f"section {section_id}")
         blocks = required(section, "blocks", list, f"section {section_id}")
         anchor = f"{tab_id}-{section_id}"
-        bookmarks.append(f'<a href="#{esc(anchor)}"><b>{section_index:02d}</b>{esc(bookmark)}</a>')
+        bookmarks.append(f'<a href="#{esc(anchor)}">{esc(bookmark)}</a>')
         content = "".join(render_block(block) for block in blocks)
         if not content:
             content = '<p class="small">No records.</p>'
@@ -293,8 +293,9 @@ def render_tab(tab: dict, index: int) -> tuple[str, str]:
         )
     panel = (
         f'<section role="tabpanel" id="panel-{esc(tab_id)}" aria-labelledby="tab-{esc(tab_id)}" tabindex="0">'
-        f'<details class="tab-provenance"><summary>Provenance</summary><div class="tab-status">{status_badge("Data", tab.get("data_status"))}{status_badge("Sources", tab.get("source_status"))}</div></details>'
-        f'<nav class="bookmarks" aria-label="{esc(label)} bookmarks">{"".join(bookmarks)}</nav>{"".join(rendered_sections)}</section>'
+        f'<nav class="bookmarks" aria-label="{esc(label)} bookmarks">{"".join(bookmarks)}</nav>'
+        f'<div class="panel-content"><details class="tab-provenance"><summary>Provenance</summary><div class="tab-status">{status_badge("Data", tab.get("data_status"))}{status_badge("Sources", tab.get("source_status"))}</div></details>'
+        f'{"".join(rendered_sections)}</div></section>'
     )
     return button, panel
 
@@ -303,7 +304,11 @@ TAB_SCRIPT = """<script>
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('[role=tabpanel]'));
-  function updateTableHints() {
+  var header = document.querySelector('.site-bar');
+  function updateLayout() {
+    document.documentElement.style.setProperty('--bar-height', header.offsetHeight + 'px');
+    var nav = document.querySelector('[role=tabpanel]:not([hidden]) .bookmarks');
+    document.documentElement.style.setProperty('--nav-height', nav ? nav.offsetHeight + 'px' : '0px');
     Array.prototype.forEach.call(document.querySelectorAll('.table-wrap'), function (wrap) {
       var hint = wrap.previousElementSibling;
       if (hint && hint.classList.contains('table-scroll-hint')) hint.hidden = wrap.scrollWidth <= wrap.clientWidth;
@@ -313,21 +318,38 @@ TAB_SCRIPT = """<script>
     tabs.forEach(function (item) { var on = item === tab; item.setAttribute('aria-selected', on); item.tabIndex = on ? 0 : -1; });
     panels.forEach(function (panel) { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
     if (moveFocus) tab.focus();
-    requestAnimationFrame(updateTableHints);
+    updateLayout();
+  }
+  function activateLocation() {
+    var id = location.hash.slice(1);
+    var anchor = document.getElementById(id);
+    var panel = anchor && anchor.closest('[role=tabpanel]');
+    if (!panel) panel = document.getElementById('panel-' + id);
+    if (!panel) return;
+    select(document.getElementById(panel.getAttribute('aria-labelledby')), false);
+    if (anchor && anchor !== panel) requestAnimationFrame(function () { anchor.scrollIntoView(); });
+  }
+  function selectTab(tab, moveFocus) {
+    select(tab, moveFocus);
+    history.replaceState(null, '', '#' + tab.getAttribute('aria-controls').slice(6));
+    window.scrollTo(0, 0);
   }
   tabs.forEach(function (tab, index) {
-    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('click', function () { selectTab(tab, false); });
     tab.addEventListener('keydown', function (event) {
       var key = event.key, next = index;
       if (key === 'ArrowRight') next = (index + 1) % tabs.length;
       else if (key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
       else if (key === 'Home') next = 0; else if (key === 'End') next = tabs.length - 1; else return;
-      event.preventDefault(); select(tabs[next], true);
+      event.preventDefault(); selectTab(tabs[next], true);
     });
   });
   tabs.forEach(function (tab, index) { if (index) document.getElementById(tab.getAttribute('aria-controls')).hidden = true; });
-  window.addEventListener('resize', updateTableHints);
-  updateTableHints();
+  window.addEventListener('hashchange', activateLocation);
+  window.addEventListener('resize', updateLayout);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updateLayout).observe(header);
+  activateLocation();
+  updateLayout();
 }());
 </script>"""
 
@@ -350,13 +372,14 @@ def build(data: dict) -> str:
     css = STYLESHEET.read_text(encoding="utf-8")
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} — Research Notebook</title><style>{css}</style></head><body><div class="shell">
-<header class="site-bar"><div class="masthead"><p class="eyebrow">Research Notebook</p><h1>{esc(title)}</h1></div>
-<div class="tabs" role="tablist" aria-label="Research notebook tabs">{"".join(item[0] for item in rendered)}</div></header>
-<main>{"".join(item[1] for item in rendered)}</main>
+<title>{esc(title)} — Research Notebook</title><style>{css}</style></head><body>
+<a class="skip-link" href="#main-content">Skip to notebook content</a>
+<header class="site-bar"><div class="site-bar-inner"><h1>{esc(title)} · research notebook</h1>
+<div class="tabs" role="tablist" aria-label="Research notebook tabs">{"".join(item[0] for item in rendered)}</div></div></header>
+<main id="main-content" tabindex="-1">{"".join(item[1] for item in rendered)}</main>
 <footer class="footer"><details class="notebook-meta"><summary>Notebook provenance</summary><div class="meta"><span><strong>As of</strong> {esc(as_of)}</span><span><strong>Offline snapshot</strong></span></div>
 <p class="provenance">{esc(provenance_text)}</p></details></footer>
-</div>{TAB_SCRIPT}</body></html>"""
+{TAB_SCRIPT}</body></html>"""
 
 
 class OfflineInspector(HTMLParser):

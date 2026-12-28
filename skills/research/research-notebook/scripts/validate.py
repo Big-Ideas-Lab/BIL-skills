@@ -53,7 +53,7 @@ def check_metadata() -> None:
 
 def check_style() -> None:
     css = (ROOT / "templates" / "style.css").read_text(encoding="utf-8")
-    for marker in ("--blue-900: #012169", "Source Serif 4", "Inter", "IBM Plex Mono", ".table-wrap", "@media print"):
+    for marker in ("--paper: #f5f8fa", "--accent: #0f766e", "--navy: #10233f", ".site-bar", ".bookmarks", ".table-wrap", "@media print"):
         if marker not in css:
             fail(f"stylesheet missing required BIL visual or print contract: {marker}")
 

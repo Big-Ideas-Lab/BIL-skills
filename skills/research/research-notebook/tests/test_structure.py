@@ -59,8 +59,8 @@ class ResearchNotebookTests(unittest.TestCase):
         self.assertIn('class="table-wrap" tabindex="0" role="region"', document)
         self.assertIn('class="table-scroll-hint" hidden', document)
         self.assertIn("hint.hidden = wrap.scrollWidth <= wrap.clientWidth", document)
-        self.assertIn("requestAnimationFrame(updateTableHints)", document)
-        self.assertIn("window.addEventListener('resize', updateTableHints)", document)
+        self.assertIn("function updateLayout()", document)
+        self.assertIn("window.addEventListener('resize', updateLayout)", document)
         self.assertIn(".table-wrap { min-width: 0; width: 100%; max-width: 100%; overflow-x: auto", document)
 
     def test_literature_order_is_enforced(self):
